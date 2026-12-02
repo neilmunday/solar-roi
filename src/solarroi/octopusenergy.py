@@ -5,7 +5,7 @@ import requests
 from typing import Any, Dict, List, Optional
 from solarroi.common import get_config_opion, get_datetime_from_date
 
-BASE_URL = "https://api.octopus.energy/v1"
+BASE_URL = "https://api.oegb-kraken.energy/v1"
 CONFIG_SECTION = "OctopusEnergy"
 
 
@@ -85,6 +85,11 @@ def load_url(url: str, params: Optional[Dict] = None) -> Any:
     response = requests.request(
         "GET", url, auth=(get_api_key(), ""), params=params
     )
+
+    if "errors" in response.json():
+        logging.error("load_url: errors = %s", response.json()["errors"])
+        raise Exception(f"Error loading URL {url}: {response.json()['errors']}")
+
     return response.json()
 
 
