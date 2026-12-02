@@ -86,11 +86,13 @@ def load_url(url: str, params: Optional[Dict] = None) -> Any:
         "GET", url, auth=(get_api_key(), ""), params=params
     )
 
-    if "errors" in response.json():
-        logging.error("load_url: errors = %s", response.json()["errors"])
-        raise Exception(f"Error loading URL {url}: {response.json()['errors']}")
+    response_json = response.json()
 
-    return response.json()
+    if "errors" in response_json:
+        logging.error("load_url: errors = %s", response_json["errors"])
+        raise Exception(f"Error loading URL {url}: {response_json['errors']}")
+
+    return response_json
 
 
 def get_energy_cost_by_day(
